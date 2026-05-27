@@ -1,0 +1,23 @@
+package com.votetally.api;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+/**
+ * CORS: the Vite dev server runs on http://localhost:5173 and proxies
+ * /api/* to here, but we still allow direct cross-origin calls in case
+ * the proxy is bypassed during development.
+ */
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry.addMapping("/api/**")
+                .allowedOrigins("http://localhost:5173",
+                                "http://127.0.0.1:5173")
+                .allowedMethods("GET", "POST", "OPTIONS")
+                .allowedHeaders("*");
+    }
+}

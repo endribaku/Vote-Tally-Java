@@ -1,0 +1,105 @@
+:root {
+  --navy:   #1a3a6e;
+  --navy-d: #0e2547;
+  --red:    #b30000;
+  --green:  #2e7d32;
+  --orange: #c2410c;
+  --bg:     #f4f6fb;
+  --card:   #ffffff;
+  --muted:  #555;
+  --line:   #e2e6ee;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg);
+             font-family: -apple-system, "Segoe UI", system-ui,
+                          "Helvetica Neue", Arial, sans-serif;
+             color: #111; }
+
+header.app-header {
+  background: linear-gradient(135deg, var(--navy-d) 0%, var(--navy) 100%);
+  color: white; padding: 18px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+header.app-header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: 0.3px; }
+header.app-header .sub { font-size: 13px; color: #cfe1ff; margin-top: 2px; }
+
+#status-pill {
+  display: inline-block; padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+  background: var(--green); color: white; text-transform: uppercase;
+}
+#status-pill.stopped { background: #777; }
+
+main { padding: 18px 28px 40px 28px; max-width: 1400px; margin: 0 auto; }
+
+.controls {
+  background: var(--card); border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 18px 22px; margin-bottom: 18px;
+  display: flex; gap: 22px; flex-wrap: wrap; align-items: flex-end;
+}
+.control { display: flex; flex-direction: column; gap: 4px; }
+.control label { font-size: 11px; font-weight: 700; color: var(--muted);
+                 text-transform: uppercase; letter-spacing: 0.5px; }
+.control select, .control input[type=number] {
+  font-size: 14px; padding: 6px 10px; border-radius: 6px;
+  border: 1px solid var(--line); background: #fafbfd; min-width: 130px;
+}
+.control input[type=range] { width: 200px; }
+.control .rate-readout { font-size: 12px; color: var(--muted); }
+
+button {
+  font-size: 14px; padding: 8px 18px; border-radius: 6px;
+  border: none; cursor: pointer; font-weight: 600;
+  color: white; background: var(--navy);
+}
+button:disabled { opacity: 0.5; cursor: wait; }
+button:hover:not(:disabled) { background: var(--navy-d); }
+button.stop  { background: var(--red); }
+button.stop:hover:not(:disabled) { background: #800; }
+button.ghost {
+  background: white; color: var(--navy); border: 1px solid var(--navy);
+}
+button.ghost:hover:not(:disabled) { background: #eef2f9; }
+
+.row { display: grid; gap: 18px;
+       grid-template-columns: 1fr 1fr 1.4fr; margin-bottom: 18px; }
+.row2 { display: grid; gap: 18px; grid-template-columns: 2fr 1fr; margin-bottom: 18px; }
+.row1 { display: grid; gap: 18px; grid-template-columns: 1fr; margin-bottom: 18px; }
+
+.card {
+  background: var(--card); border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  padding: 18px 22px;
+}
+.card h2 { margin: 0 0 8px 0; font-size: 12px; font-weight: 700;
+           color: var(--muted); text-transform: uppercase;
+           letter-spacing: 0.5px; }
+
+.big-number { font-size: 56px; font-weight: 800; line-height: 1.05;
+              color: var(--navy); }
+.big-number small { font-size: 18px; color: var(--muted);
+                    font-weight: 500; margin-left: 6px; }
+.throughput .big-number.high { color: var(--green); }
+.throughput .big-number.mid  { color: var(--orange); }
+.throughput .big-number.low  { color: var(--red); }
+
+.winner { font-size: 32px; font-weight: 800; color: var(--navy); }
+.winner.declared { color: var(--green); }
+.winner small { display:block; font-size: 13px; color: var(--muted);
+                font-weight: 500; letter-spacing: 0.5px; margin-bottom: 4px; }
+
+.chart-wrap { position: relative; height: 320px; }
+.small-chart { position: relative; height: 200px; }
+
+table.regions { width: 100%; font-size: 14px; border-collapse: collapse; }
+table.regions th { text-align: left; color: var(--muted);
+                   font-size: 11px; text-transform: uppercase;
+                   letter-spacing: 0.5px; padding: 6px 8px;
+                   border-bottom: 2px solid var(--line); }
+table.regions td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+table.regions td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.legend { font-size: 12px; color: var(--muted); margin-top: 8px; }
+.err { color: var(--red); font-size: 12px; }
